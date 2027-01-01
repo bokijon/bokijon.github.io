@@ -182,7 +182,7 @@ const dg=document.querySelector('dialog');for(const b of document.querySelectorA
 {const GC='bokijon';
 if(GC){const u='https://'+GC+'.goatcounter.com',c=document.createElement('script');c.async=true;c.dataset.goatcounter=u+'/count';c.src='https://gc.zgo.at/count.js';document.head.append(c);
 const P=[[new Date().toISOString().slice(0,10),'today','bugun'],['week','7 days','7 kun'],['month','month','1 oy'],['year','year','1 yil']];
-const get=async p=>{const r=await fetch(u+'/counter/TOTAL.json?start='+p[0]);if(r.status===404)return 0;if(!r.ok)throw 0;return +String((await r.json()).count).replace(/\D/g,'')};
+const get=async p=>{const l=u+'/counter/TOTAL.json?start='+p[0],r=await fetch(l).catch(()=>fetch(l,{cache:'reload'}));if(r.status===404)return 0;if(!r.ok)throw 0;return +String((await r.json()).count).replace(/\D/g,'')};
 const wave=n=>{const A=Math.min(27,7*Math.log10(1+n));let d='';for(let x=0;x<=100;x+=2){const q=((x-50)/13)**2;d+=(x?'L':'M')+x+' '+(30-A*(1-q)*Math.exp(-q/2)).toFixed(1)}return d};
 const num=n=>n<1e4?String(n).replace(/(\d)(\d{3})$/,'$1\u202f$2'):n<1e6?Math.floor(n/1e3)+'k':(n/1e6).toFixed(1)+'M';
 Promise.all(P.map(get)).then(N=>{const v=document.getElementById('vs');v.innerHTML=N.map((n,i)=>`<div><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="${wave(n)}"/></svg><b>${num(n)}</b><small><span lang="en">${P[i][1]}</span><span lang="uz">${P[i][2]}</span></small></div>`).join('');v.title='Visits / Taşriflar';v.hidden=false}).catch(()=>{})}}</script>
